@@ -9,27 +9,27 @@
 
 // commands are replaced by words with spaces between them
 // names: 
-char idp[] = "a"; // inc data pointer
-char ddp[] = "b"; // dec data pointer
-char inc[] = "c"; // inc val at dp
-char dec[] = "d"; // dec val at dp
-char out[] = "e"; // output byte at dp
-char  in[] = "f"; // set dp to input
-char jmpf[] = "g";
-char jmpb[] = "h";
+char idp[] = "Birthday"; // inc data pointer
+char ddp[] = "Herr"; // dec data pointer
+char inc[] = "Happy"; // inc val at dp
+char dec[] = "Dr"; // dec val at dp
+char out[] = "Michael"; // output byte at dp
+char  in[] = "Specht"; // set dp to input
+char jmpf[] = "Lieber";
+char jmpb[] = "Lehrer";
 
 char *dictionary[8];
 
-int instructions[1024];
-char code_path[] = "/workspace/specht-brain-fuck/hello-world.bf";
+int instructions[1048576];
+char *code_path;
 FILE* f;
 
 int dp = 0;
 int ip = 0;
-uint8_t data[1024];
+uint8_t data[1048576];
 
 int instruction_count = 0;
-int jump[1024];   // jump[i] = index of the matching bracket for instruction i
+int jump[ 1048576];   // jump[i] = index of the matching bracket for instruction i
 
 // returns the opcode (index into dictionary) or -1 if the word is unknown
 int lookup_command(const char *word)
@@ -93,7 +93,7 @@ void read_code()
 
 void parse_code()
 {
-    int stack[1024];
+    int stack[1048576];
     int sp = 0;
 
     for (int i = 0; i < instruction_count; i++)
@@ -156,7 +156,7 @@ void run_code()
                 exit(1);
         }
         ip++;
-        if (dp < 0 || dp > 1024)
+        if (dp < 0 || dp > 1048576)
         {
             fprintf(stderr, "data pointer out of range: %d\n", dp);
             exit(1);
@@ -179,6 +179,7 @@ void start()
 
 int main(int argc, const char** argv)
 {
+    code_path = argv[1];
     start();
     read_code();
     parse_code();
